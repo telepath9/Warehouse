@@ -176,6 +176,8 @@ async function updateValue(takeQueryStr: string, itemName: string[]): Promise<st
     "name":"mozzarella",
     "quantity": 2
 }*/
+
+// UPDATE: uno fra req.body.id && .brand è OBBLIGATORIO. la presenza di entrambi è concessa , mentre l'assenza di entrambi NO.
 router.post("/take", (req:Request, res:Response) => {
 
   const takeQuery:string = "UPDATE food SET quantity = quantity-$3 WHERE id=$1 AND name=$2";  

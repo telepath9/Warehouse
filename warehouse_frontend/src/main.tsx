@@ -1,4 +1,5 @@
 // 🔴🔴🔴🔴🔴 elimina App.tsx perchè con TANSTACK router non serve più !!!!!!
+// https://openfoodfacts.github.io/openfoodfacts-server/api/
 
 import { StrictMode } from 'react'
 import ReactDOM from 'react-dom/client'

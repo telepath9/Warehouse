@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import styles from './index.module.css';
-import { AddButton, RemoveButton, SearchButton } from '../components/buttons';
-import { useRef } from 'react';
-
+import { AddButton, TakeButton, RemoveButton, AddNewButton, SearchButton, ConfirmButton } from '../components/buttons';
+import { useRef, useState } from 'react';
+import {InputField , InputRange} from '../components/inputfield';
 
 
 //questa route viene renderizzata nell'outlet di __root.tsx ogni volta che nel path non c'è niente (o meglio c'è solo "/")
@@ -14,54 +14,53 @@ export const Route = createFileRoute('/')({
 })
 
 function Index() {
+  //const enterFood = useRef<HTMLInputElement>(null);
+  
+  const [selected, setSelected] = useState<string | null>(null);  //buttons
+  const [inputDisabled, setInputDisabled] = useState<string[]> ([]); //input-fields
 
-  const enterFood = useRef<HTMLInputElement>(null);
+   /*function changeState(): void{
+       ActiveState===0 ? setActiveState(1) : setActiveState(0);
+   }*/
+
+      // o esporto confirm OPPURE
+  
+  function disableInputs():void {
+     // const inputFields = document.getElementsByClassName(styles.foodInputs) as HTMLCollectionOf<Element>;
+    const toDisable: HTMLInputElement[] = [document.getElementById("foodGroup") as HTMLInputElement , document.getElementById("foodExpiration") as HTMLInputElement];
+    for(let i=0; i < toDisable.length; i++){
+        toDisable[i].setAttribute("disabled", "");
+        toDisable[i].style.cursor ="not-allowed";
+    }
+  }
 
   return (
-  <>
-    <section className={styles.gridContainer}>
-      {/*<button type="button" className={styles.buttons} style={{gridArea: "box-1"}}>
-        REMOVE
-      </button>*/}
-
-      <RemoveButton></RemoveButton>
-
-      {/*<button type="button" className={styles.buttons} style={{gridArea: "box-2"}}>
-        SEARCH
-      </button>*/}
-
-      <SearchButton></SearchButton>
-
-      <AddButton></AddButton>
-
-    
-
-      <input type="search" ref={enterFood} className={styles.foodInputs} id={styles.enterFood} name="enterFood" placeholder="Enter food name" style={{gridArea: "box-4"}}>
-      </input>  
-
-      <input type="number" id={styles.enterQuantity} className={styles.foodInputs} name="quantity" placeholder="1+" style={{gridArea: "box-6"}} min="1" max="200">
-      </input> 
-
-      {/*<h2 id={styles.actionDisplay} style={{gridArea: "box-5"}}>Show ACTION + FOOD</h2>*/}
-
-      <div id={styles.displayDiv} style={{gridArea: "box-5"}}>
-        <h2 id={styles.actionDisplay} >Show ACTION + FOOD</h2>
-
-        <ul id="foodList" style={{fontSize: "24px"}}>
-          
-        </ul>
-        
-
-      </div>
-      
-    </section>
-  
-  
+  <div className={styles.gridContainer}>
    
-  </>
+    <RemoveButton isSelected={selected==="remove"} onClickFunct={() => {setSelected("remove"); setInputDisabled(["foodGroup","foodExpiration"]) }}></RemoveButton>
+    <AddNewButton isSelected={selected==="addnew"} onClickFunct={ () => {setSelected("addnew") }}></AddNewButton>
+
+    <AddButton isSelected={selected==="add"} onClickFunct={ () => {setSelected("add"); setInputDisabled(["foodGroup","foodExpiration"]);  }}></AddButton>
+    <TakeButton isSelected={selected==="take"} onClickFunct={ () => {setSelected("take"); setInputDisabled(["foodGroup","foodExpiration"]) }}></TakeButton>
+    <SearchButton isSelected={selected==="search"} onClickFunct={ () => {setSelected("search"); }}></SearchButton>
+
+    <ConfirmButton onClickFunct={ () => {setSelected("null"); setInputDisabled([]) }}></ConfirmButton>
+
+   {/* 
+*/}
+
+    <InputField name_to_display="Food ID" gridArea="box-9" elementId="foodId" placeholder="Enter food ID" ></InputField>
+    <InputField name_to_display="Food Name" gridArea="box-4" elementId="foodName" placeholder="Enter food Name" ></InputField>
+    <InputField name_to_display="Brand" gridArea="box-10" elementId="foodBrand" placeholder="Enter food Brand" ></InputField>
+    <InputField isSelected={selected==="add" || selected==="take" || selected==="remove"} name_to_display="Food Group" gridArea="box-11" elementId="foodGroup" placeholder="Enter food Group"></InputField>
+
+    <InputField isSelected={selected==="add" || selected==="take" || selected==="remove"}name_to_display="Expiration date" gridArea="box-12" elementId="foodExpiration" placeholder="Enter Expiration" ></InputField>
+
+
+    <InputRange></InputRange>
+
+       
+
+  </div>
   )
 } 
-
-/*<div className="p-2">
-      <h3 className={styles.header1} id={styles.h1fontcolor}>Hello from Index!</h3>
-    </div>*/

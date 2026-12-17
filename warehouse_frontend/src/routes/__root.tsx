@@ -4,8 +4,7 @@
 });*/
 
 
-//⚪⚪⚪⚪⚪⚪⚪⚪⚪⚪⚪⚪
-// [1] This is the entry point (root) for all other routes. 
+// [⚪1] This is the entry point (root) for all other routes. 
 // The code in this file will wrap all other routes (che si trovano in /dir) in the application.
 
 import { createRootRoute, Link, Outlet } from '@tanstack/react-router'
@@ -14,7 +13,7 @@ import styles from "./__root.module.css"
 
 // function expression syntax
 
-//[2] il ROOT component viene renderizzato a prescindere dalla route in quale ci troviamo
+//[⚪2] il ROOT component viene renderizzato a prescindere dalla route in quale ci troviamo
 const RootLayout = () => (
   <>
     <div className="p-2 flex gap-2">
@@ -31,7 +30,7 @@ const RootLayout = () => (
       </Link>
     </div>
     <hr />
-    <Outlet /> {/*🔴🔴🔴🔴 [3] Outlet component è dove le routes verranno renderizzate. Quindi cambia in base alla route in cui mi trovo*/}
+    <Outlet /> {/*🔴🔴🔴🔴 [⚪3] Outlet component è dove le routes verranno renderizzate. Quindi cambia in base alla route in cui mi trovo*/}
     {/*<TanStackRouterDevtools /> */}
 
   {/*Idea per usare useEffect: un <p> che mostra il numero di food nel DB. ogni volta che apro /index, useEffec runna e checka 

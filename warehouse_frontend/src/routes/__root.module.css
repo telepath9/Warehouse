@@ -1,17 +1,27 @@
 html{
-  height: 100%;
+  min-height: 100%; /*splats the background on all the visible page*/
   font-size: 16px; /* Base size */
+  background-repeat:no-repeat;
+  background: #0f0c29;
+  background: radial-gradient(at 18% 18%, #0f0c29, transparent 70%), radial-gradient(at 70% 10%, #302b63, transparent 70%), radial-gradient(at 94% 57%, #24243e, transparent 70%), radial-gradient(at 57% 94%, #7303c0, transparent 70%), radial-gradient(at 10% 70%, #ec38bc, transparent 70%), #0f0c29;
+  -webkit-background-size: cover;
+  -moz-background-size: cover;
+  -o-background-size: cover;
+  background-size: cover;
+
+  --text-color:#fdf0d5;
+  color: var( --text-color);
 }
 
+/*
 :root{
     /*background: #FFD180;
     background: radial-gradient(at 85% 56%, #FF7E5F, transparent 70%), radial-gradient(at 55% 86%, #00BCD4, transparent 70%), radial-gradient(at 18% 66%, #FEB47B, transparent 70%), radial-gradient(at 25% 24%, #FFD180, transparent 70%), radial-gradient(at 67% 18%, #26C6DA, transparent 70%), #FFD180;
     */
-    /*background-color: #4f1821;*/
-    /* Edit this gradient: https://www.css-gradient.com/?blobs=0f0c29@18,18;302b63@70,10;24243e@94,57;7303c0@57,94;ec38bc@10,70&base=0f0c29&gt=m&from=css */
-    background: #0f0c29;
-    background: radial-gradient(at 18% 18%, #0f0c29, transparent 70%), radial-gradient(at 70% 10%, #302b63, transparent 70%), radial-gradient(at 94% 57%, #24243e, transparent 70%), radial-gradient(at 57% 94%, #7303c0, transparent 70%), radial-gradient(at 10% 70%, #ec38bc, transparent 70%), #0f0c29;
-}
+    /*background-color: #4f1821;
+    /* Edit this gradient: https://www.css-gradient.com/?blobs=0f0c29@18,18;302b63@70,10;24243e@94,57;7303c0@57,94;ec38bc@10,70&base=0f0c29&gt=m&from=css 
+  
+}*/
 
 .footer {
   position: fixed;
